@@ -2,12 +2,22 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
+    path: '',
+    redirectTo: 'lista-publicaciones',
+    pathMatch: 'full',
   },
   {
-    path: '',
-    redirectTo: 'home',
-    pathMatch: 'full',
+    path: 'lista-publicaciones',
+    loadComponent: () =>
+      import('./pages/lista-publicaciones/lista-publicaciones.page').then(
+        (m) => m.ListaPublicacionesPage
+      ),
+  },
+  {
+    path: 'crear-publicacion',
+    loadComponent: () =>
+      import('./pages/crear-publicacion/crear-publicacion.page').then(
+        (m) => m.CrearPublicacionPage
+      ),
   },
 ];
